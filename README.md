@@ -1,12 +1,14 @@
 # Quantitative Finance Lab
 
+[![CI](https://github.com/MiniPandiez/quantitative-finance-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/MiniPandiez/quantitative-finance-lab/actions/workflows/ci.yml)
+
 A small, tested Python library for three core quantitative-finance tasks:
 
 1. **Price simulation** with geometric Brownian motion (seeded, reproducible).
 2. **Strategy backtesting** of a moving-average crossover against buy-and-hold, with Sharpe ratio, CAGR, volatility and maximum drawdown, optional transaction costs, and no look-ahead bias.
 3. **Options pricing** with the Black-Scholes model, the Greeks, and implied volatility.
 
-A live, interactive browser version of the backtester and pricer is part of my portfolio (link in my GitHub profile).
+**[Try the live browser demo](https://minipandiez.github.io/#projects)** of the backtester and pricer on my portfolio.
 
 ## Design notes
 
