@@ -68,6 +68,24 @@ tests/            # pytest suite (39 tests)
 main.py           # command-line demo
 ```
 
+## C# / .NET version
+
+[`dotnet/`](dotnet) re-implements the pricer and backtester in C# on .NET 10, with an object-oriented design:
+
+| Design choice | Where |
+|---|---|
+| `IOptionPricer` interface, so another pricing model can be added without changing callers | [`BlackScholesPricer.cs`](dotnet/QuantLab/Options/BlackScholesPricer.cs) |
+| The implied volatility solver receives its pricer through the constructor (dependency injection) | [`ImpliedVolatility.cs`](dotnet/QuantLab/Options/ImpliedVolatility.cs) |
+| `ITradingStrategy` interface, with the one-day delay enforced by the engine rather than each strategy | [`Backtester.cs`](dotnet/QuantLab/Backtesting/Backtester.cs) |
+| Records that cannot hold an invalid option contract | [`OptionContract.cs`](dotnet/QuantLab/Options/OptionContract.cs) |
+
+```bash
+dotnet test dotnet/QuantLab.Tests       # 15 xUnit tests
+dotnet run --project dotnet/QuantLab.Cli
+```
+
+The two versions use different random number generators, so the same seed gives different price paths. Option values match.
+
 ## Methods
 
 - **GBM:** `S[t+1] = S[t] * exp((mu - sigma^2/2) dt + sigma sqrt(dt) Z)` with `Z ~ N(0,1)` and `dt = 1/252`.
