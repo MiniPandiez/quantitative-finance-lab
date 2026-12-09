@@ -86,6 +86,10 @@ dotnet run --project dotnet/QuantLab.Cli
 
 The two versions use different random number generators, so the same seed gives different price paths. Option values match.
 
+## TypeScript and React version
+
+The pricer is also ported to TypeScript in [options-strategy-analyzer](https://github.com/MiniPandiez/options-strategy-analyzer), a React app that builds multi-leg options strategies, finds exact break-evens and stress-tests them. [Try it live](https://minipandiez.github.io/options-strategy-analyzer/). It checks the same reference values (call price 5.7799, delta 0.4703).
+
 ## Methods
 
 - **GBM:** `S[t+1] = S[t] * exp((mu - sigma^2/2) dt + sigma sqrt(dt) Z)` with `Z ~ N(0,1)` and `dt = 1/252`.
