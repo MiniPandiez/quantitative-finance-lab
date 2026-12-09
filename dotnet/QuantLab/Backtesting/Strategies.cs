@@ -55,3 +55,18 @@ public sealed class MovingAverageCrossover : ITradingStrategy
         return averages;
     }
 }
+
+/// <summary>Long while the price is higher than it was a fixed number of days ago (time-series momentum).</summary>
+public sealed class Momentum : ITradingStrategy
+{
+    private readonly int _lookback;
+
+    public Momentum(int lookback)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(lookback, 1);
+        _lookback = lookback;
+    }
+
+    public double[] Signals(IReadOnlyList<double> prices) =>
+        prices.Select((price, t) => t >= _lookback && price > prices[t - _lookback] ? 1.0 : 0.0).ToArray();
+}

@@ -9,6 +9,7 @@ var backtester = new Backtester(costBasisPoints: 5);
 var strategies = new (string Name, ITradingStrategy Strategy)[]
 {
     ("Crossover 20/50", new MovingAverageCrossover(20, 50)),
+    ("Momentum 60", new Momentum(60)),
     ("Buy and hold", new BuyAndHold()),
 };
 
